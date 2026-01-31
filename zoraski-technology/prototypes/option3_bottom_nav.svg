@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="800" viewBox="0 0 360 800">
+  <rect width="100%" height="100%" fill="#0f1724"/>
+  <text x="20" y="34" fill="#9ee6ff" font-family="Inter, Arial" font-size="18" font-weight="700">Bottom Nav (mobile-first)</text>
+
+  <!-- Content: Home view (Summary + List) -->
+  <rect x="16" y="64" width="328" height="140" rx="12" fill="#081024"/>
+  <text x="28" y="94" fill="#7dd3fc" font-family="Inter, Arial" font-size="14">Summary</text>
+  <rect x="16" y="216" width="328" height="320" rx="12" fill="#0b1220"/>
+  <text x="28" y="246" fill="#cbd5e1" font-family="Inter, Arial" font-size="14">Transaction List</text>
+
+  <!-- Bottom Nav -->
+  <rect x="0" y="700" width="360" height="100" fill="#081024"/>
+  <g fill="#9ee6ff" font-family="Inter, Arial" font-size="12" font-weight="600">
+    <text x="46" y="748">Home</text>
+    <text x="162" y="748">Adicionar</text>
+    <text x="270" y="748">Calendário</text>
+  </g>
+  <circle cx="180" cy="700" r="34" fill="#06b6d4" stroke="#08303a" stroke-width="2"/>
+  <text x="162" y="706" fill="#072227" font-family="Inter, Arial" font-size="14" font-weight="700">＋</text>
+</svg>

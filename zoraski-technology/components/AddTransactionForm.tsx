@@ -79,7 +79,7 @@ const AddTransactionForm: React.FC<AddTransactionFormProps> = ({ onAddTransactio
   };
   
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+  <form onSubmit={handleSubmit} className="space-y-4">
       <div className="flex space-x-2">
           <button type="button" onClick={() => handleTypeChange(TransactionType.EXPENSE)} className={`w-full py-2 px-4 rounded-lg font-semibold transition-colors ${type === TransactionType.EXPENSE ? 'bg-red-500 text-white' : 'bg-gray-700 hover:bg-gray-600'}`}>
               Despesa
@@ -167,7 +167,7 @@ const AddTransactionForm: React.FC<AddTransactionFormProps> = ({ onAddTransactio
         </div>
       )}
 
-      <button type="submit" className="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 px-4 rounded-lg transition-colors">
+      <button type="submit" className="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:-translate-y-0.5">
         Adicionar Transação
       </button>
     </form>

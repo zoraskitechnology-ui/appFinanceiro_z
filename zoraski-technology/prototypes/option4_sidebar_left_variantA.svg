@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="100%" height="100%" fill="#071324"/>
+  <text x="36" y="40" fill="#c6f7ff" font-family="Inter, Arial" font-size="20" font-weight="700">Option 4 · Sidebar Left — Variant A (Desktop-focused)</text>
+
+  <!-- Sidebar -->
+  <rect x="24" y="72" width="220" height="680" rx="14" fill="#081826" stroke="#12323a"/>
+  <g fill="#9ee6ff" font-family="Inter, Arial">
+    <text x="56" y="110" font-size="14" font-weight="700">Zoraski</text>
+    <rect x="44" y="128" width="140" height="1" fill="#12323a" />
+    <g fill="#cdeff7">
+      <text x="48" y="170" font-size="13">🏠 Resumo</text>
+      <text x="48" y="200" font-size="13">📄 Transações</text>
+      <text x="48" y="230" font-size="13">📅 Calendário</text>
+      <text x="48" y="260" font-size="13">📊 Insights</text>
+      <text x="48" y="290" font-size="13">⚙️ Configurações</text>
+    </g>
+  </g>
+
+  <!-- Top hero / balance -->
+  <rect x="264" y="72" width="896" height="180" rx="14" fill="#06202a" stroke="#12323a"/>
+  <text x="284" y="110" fill="#7ee7ff" font-family="Inter, Arial" font-size="16" font-weight="700">Saldo Atual</text>
+  <text x="284" y="150" fill="#eafffb" font-family="Inter, Arial" font-size="34" font-weight="800">R$ 12.340,50</text>
+  <rect x="624" y="112" width="520" height="60" rx="12" fill="#062d35"/>
+  <text x="640" y="152" fill="#bfeef7" font-family="Inter, Arial" font-size="13">Resumo mensal • Gráfico rápido</text>
+
+  <!-- Left column: Transactions -->
+  <rect x="264" y="272" width="560" height="480" rx="12" fill="#041823" stroke="#0f2b33"/>
+  <text x="284" y="302" fill="#cfeff8" font-family="Inter, Arial" font-size="16" font-weight="700">Transações</text>
+  <g fill="#9fbfc6" font-family="Inter, Arial" font-size="13">
+    <text x="284" y="332">• 2026-01-30 — Mercado — R$ -45,90</text>
+    <text x="284" y="360">• 2026-01-28 — Salário — R$ +3.500,00</text>
+    <text x="284" y="388">• 2026-01-25 — Internet — R$ -120,00</text>
+  </g>
+
+  <!-- Right column: Calendar + Insights -->
+  <rect x="844" y="272" width="316" height="220" rx="12" fill="#041823" stroke="#0f2b33"/>
+  <text x="860" y="302" fill="#9ee6ff" font-family="Inter, Arial" font-size="15" font-weight="700">Calendário</text>
+  <rect x="844" y="504" width="316" height="248" rx="12" fill="#041823" stroke="#0f2b33"/>
+  <text x="860" y="534" fill="#9ee6ff" font-family="Inter, Arial" font-size="15" font-weight="700">Insights</text>
+  <text x="860" y="560" fill="#cfeff8" font-family="Inter, Arial" font-size="13">• Gasto médio diário: R$ 78</text>
+  <text x="860" y="584" fill="#cfeff8" font-family="Inter, Arial" font-size="13">• Categoria com maior gasto: Alimentação</text>
+
+  <!-- Floating action: Add transaction (top right) -->
+  <rect x="1040" y="44" width="120" height="36" rx="10" fill="#06b6d4"/>
+  <text x="1052" y="68" fill="#02161a" font-family="Inter, Arial" font-size="13" font-weight="700">+ Nova</text>
+</svg>

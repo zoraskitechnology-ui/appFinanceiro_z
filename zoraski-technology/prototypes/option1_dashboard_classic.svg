@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="800" viewBox="0 0 360 800">
+  <rect width="100%" height="100%" fill="#0f1724"/>
+  <rect x="16" y="18" width="328" height="48" rx="10" fill="#0b1220" stroke="#1f2937"/>
+  <text x="32" y="48" fill="#9ee6ff" font-family="Inter, Arial" font-size="16" font-weight="700">Header</text>
+
+  <!-- Summary horizontal scroll / cards -->
+  <g transform="translate(0,80)">
+    <rect x="16" y="0" width="308" height="110" rx="16" fill="#081024"/>
+    <g transform="translate(24,14)">
+      <rect x="0" y="0" width="220" height="82" rx="12" fill="#0f1724" stroke="#1f2937"/>
+      <text x="12" y="28" fill="#9ee6ff" font-family="Inter, Arial" font-size="14">Receita</text>
+      <text x="12" y="54" fill="#e6fffb" font-family="Inter, Arial" font-size="20" font-weight="700">R$ 8.500</text>
+    </g>
+  </g>
+
+  <!-- Add Transaction card -->
+  <rect x="16" y="210" width="328" height="140" rx="16" fill="#0b1220" stroke="#1f2937"/>
+  <text x="32" y="240" fill="#7dd3fc" font-family="Inter, Arial" font-size="16" font-weight="700">Adicionar Nova Transação</text>
+  <rect x="32" y="254" width="296" height="44" rx="10" fill="#0f1724"/>
+
+  <!-- Transaction list -->
+  <rect x="16" y="368" width="328" height="200" rx="16" fill="#0b1220" stroke="#1f2937"/>
+  <text x="32" y="394" fill="#cbd5e1" font-family="Inter, Arial" font-size="14">Lista de Transações</text>
+
+  <!-- Calendar (collapsible) -->
+  <rect x="16" y="580" width="328" height="180" rx="16" fill="#081024"/>
+  <text x="32" y="610" fill="#9ee6ff" font-family="Inter, Arial" font-size="16" font-weight="700">Calendário (colapsável)</text>
+</svg>

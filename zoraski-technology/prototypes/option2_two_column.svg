@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="800" viewBox="0 0 360 800">
+  <rect width="100%" height="100%" fill="#0f1724"/>
+  <text x="20" y="34" fill="#9ee6ff" font-family="Inter, Arial" font-size="18" font-weight="700">Two-column (mobile preview)</text>
+
+  <!-- Main column (stacked in mobile, left area in desktop) -->
+  <rect x="16" y="64" width="328" height="120" rx="12" fill="#081024"/>
+  <text x="28" y="94" fill="#7dd3fc" font-family="Inter, Arial" font-size="14">Summary (top)</text>
+  <rect x="16" y="192" width="328" height="140" rx="12" fill="#0b1220"/>
+  <text x="28" y="222" fill="#9ee6ff" font-family="Inter, Arial" font-size="14">Form (Add Transaction)</text>
+  <rect x="16" y="346" width="328" height="180" rx="12" fill="#081024"/>
+  <text x="28" y="376" fill="#cbd5e1" font-family="Inter, Arial" font-size="14">Transaction List</text>
+
+  <!-- Sidebar content (stacked under mobile) -->
+  <rect x="16" y="540" width="328" height="120" rx="12" fill="#0b1220"/>
+  <text x="28" y="570" fill="#9ee6ff" font-family="Inter, Arial" font-size="14">Calendar</text>
+  <rect x="16" y="668" width="328" height="100" rx="12" fill="#081024"/>
+  <text x="28" y="698" fill="#cbd5e1" font-family="Inter, Arial" font-size="14">Spending Chart + Assistant</text>
+</svg>
