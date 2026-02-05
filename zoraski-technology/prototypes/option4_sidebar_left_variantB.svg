@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="800" viewBox="0 0 420 800">
+  <rect width="100%" height="100%" fill="#071324"/>
+  <text x="20" y="34" fill="#c6f7ff" font-family="Inter, Arial" font-size="16" font-weight="700">Option 4 · Variant B (Mobile - Drawer)</text>
+
+  <!-- Top header -->
+  <rect x="12" y="48" width="396" height="48" rx="10" fill="#081c26"/>
+  <text x="36" y="80" fill="#9ee6ff" font-family="Inter, Arial" font-size="14" font-weight="700">Zoraski</text>
+  <text x="360" y="80" fill="#9ee6ff" font-family="Inter, Arial" font-size="24" font-weight="700">☰</text>
+
+  <!-- Hero balance -->
+  <rect x="16" y="110" width="388" height="120" rx="14" fill="#06202a"/>
+  <text x="32" y="150" fill="#7ee7ff" font-family="Inter, Arial" font-size="14" font-weight="700">Saldo</text>
+  <text x="32" y="188" fill="#eafffb" font-family="Inter, Arial" font-size="28" font-weight="800">R$ 12.340,50</text>
+
+  <!-- Tabs / quick menu -->
+  <rect x="16" y="244" width="388" height="48" rx="12" fill="#081824"/>
+  <g fill="#9ee6ff" font-family="Inter, Arial" font-size="13">
+    <text x="36" y="274">Resumo</text>
+    <text x="140" y="274">Transações</text>
+    <text x="280" y="274">Calendário</text>
+  </g>
+
+  <!-- Content: Transactions list -->
+  <rect x="16" y="306" width="388" height="360" rx="12" fill="#041823"/>
+  <text x="36" y="338" fill="#cfeff8" font-family="Inter, Arial" font-size="15" font-weight="700">Transações</text>
+
+  <!-- FAB -->
+  <circle cx="360" cy="706" r="30" fill="#06b6d4"/>
+  <text x="350" y="713" fill="#02161a" font-family="Inter, Arial" font-size="24" font-weight="700">＋</text>
+
+  <!-- Drawer mockup (overlay) -->
+  <rect x="-2" y="48" width="260" height="704" rx="0" fill="#041826" opacity="0.95"/>
+  <text x="22" y="90" fill="#9ee6ff" font-family="Inter, Arial" font-size="14">🏠 Resumo</text>
+  <text x="22" y="120" fill="#cfeff8" font-family="Inter, Arial" font-size="13">📄 Transações</text>
+  <text x="22" y="150" fill="#cfeff8" font-family="Inter, Arial" font-size="13">📅 Calendário</text>
+</svg>

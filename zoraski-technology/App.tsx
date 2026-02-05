@@ -28,6 +28,9 @@ const App: React.FC = () => {
   const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
   const [monthlySalary, setMonthlySalary] = useState<number>(0);
   const [isSalaryModalOpen, setIsSalaryModalOpen] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<'resumo' | 'transacoes' | 'calendario'>('resumo');
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   useEffect(() => {
     const getSessionAndSalary = async (session: Session) => {
@@ -250,58 +253,171 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-200 font-sans">
-      <Header />
-      <main className="container mx-auto p-4 lg:p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          
-          {/* Main Column */}
-          <div className="lg:col-span-2 space-y-8">
-            <ErrorAlert message={error} onDismiss={() => setError(null)} />
-            <div className="flex justify-end">
-              <button
-                onClick={() => setIsSalaryModalOpen(true)}
-                className="bg-gray-700 hover:bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors flex items-center space-x-2"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M8.433 7.418c.158-.103.346-.196.567-.267v1.698a2.5 2.5 0 00-1.168-.217c-.32.006-.63.043-.928.121.29-.734.756-1.392 1.35-1.879zM10 2.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM10 15a7.5 7.5 0 110-15 7.5 7.5 0 010 15z" />
-                  <path d="M10 8.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM8.832 7.184a2.5 2.5 0 001.168.217V5.533a3.501 3.501 0 01-1.35 1.879c.298-.078.608-.115.928-.121z" />
-                </svg>
-                <span>Gerenciar Salário</span>
-              </button>
-            </div>
-            <Summary income={income} expense={expense} balance={balance} />
-            <div className="bg-gray-800 p-6 rounded-2xl shadow-lg">
-              <h2 className="text-xl font-bold mb-4 text-cyan-400">Adicionar Nova Transação</h2>
-              <AddTransactionForm onAddTransaction={handleAddTransaction} viewDate={viewDate} />
-            </div>
-            <TransactionList 
-              transactions={displayedTransactions} 
-              onDeleteTransaction={handleDeleteTransaction}
-              onEditTransaction={(transaction) => setEditingTransaction(transaction)}
-              selectedDate={selectedDate}
-              onClearFilter={() => setSelectedDate(null)}
-              viewDate={viewDate}
-            />
+      {/* Header with hamburger for mobile drawer */}
+      <div className="bg-gray-900 border-b border-gray-800">
+        <div className="container mx-auto p-4 lg:p-8 flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <button aria-label="menu" onClick={() => setIsDrawerOpen(true)} className="p-2 rounded-md hover:bg-gray-800">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+            <h1 className="text-lg font-bold text-cyan-300">Zoraski</h1>
           </div>
-          
-          {/* Sidebar Column */}
-          <div className="space-y-8">
-            <AIAssistant 
-              onGetInsight={handleGetAIInsight}
-              insight={aiInsight}
-              isLoading={isAnalyzing}
-            />
-            <Calendar 
-              transactions={transactions} 
-              selectedDate={selectedDate}
-              onDateSelect={setSelectedDate} 
-              viewDate={viewDate}
-              onMonthChange={setViewDate}
-            />
-            <SpendingChart transactions={monthlyTransactions} />
+          <div className="hidden md:block">
+            <Header />
+          </div>
+        </div>
+      </div>
+      <main className="container mx-auto p-4 lg:p-8">
+        <div className="space-y-8">
+          <ErrorAlert message={error} onDismiss={() => setError(null)} />
+
+          {/* Mobile hero balance (compact) */}
+          <div className="block md:hidden">
+            <div className="bg-gradient-to-r from-cyan-600 to-indigo-600 p-4 rounded-2xl shadow-lg">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-sm text-cyan-100">Saldo</div>
+                  <div className="text-2xl font-bold text-white">{balance.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
+                </div>
+                <div>
+                  <button onClick={() => setIsAddModalOpen(true)} className="bg-white text-cyan-600 px-3 py-2 rounded-lg font-bold">+ Nova</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop summary: full width */}
+          <div className="hidden md:block">
+            <Summary income={income} expense={expense} balance={balance} />
+          </div>
+
+          {/* Below: main content with form and transaction list; calendar moved under the form */}
+          {/* Mobile tab controls */}
+          <div className="md:hidden">
+            <div className="bg-gray-800 rounded-2xl p-2 flex justify-around mb-4">
+              <button onClick={() => setActiveTab('resumo')} className={`px-3 py-2 rounded-lg ${activeTab === 'resumo' ? 'bg-gray-700 text-cyan-300' : 'text-gray-300'}`}>Resumo</button>
+              <button onClick={() => setActiveTab('transacoes')} className={`px-3 py-2 rounded-lg ${activeTab === 'transacoes' ? 'bg-gray-700 text-cyan-300' : 'text-gray-300'}`}>Transações</button>
+              <button onClick={() => setActiveTab('calendario')} className={`px-3 py-2 rounded-lg ${activeTab === 'calendario' ? 'bg-gray-700 text-cyan-300' : 'text-gray-300'}`}>Calendário</button>
+            </div>
+            {activeTab === 'resumo' && (
+              <div className="space-y-4">
+                <Summary income={income} expense={expense} balance={balance} />
+                <SpendingChart transactions={monthlyTransactions} />
+                <AIAssistant onGetInsight={handleGetAIInsight} insight={aiInsight} isLoading={isAnalyzing} />
+              </div>
+            )}
+            {activeTab === 'transacoes' && (
+              <div className="space-y-4">
+                <div className="bg-gray-800 p-4 rounded-2xl">
+                  <TransactionList 
+                    transactions={displayedTransactions} 
+                    onDeleteTransaction={handleDeleteTransaction}
+                    onEditTransaction={(transaction) => setEditingTransaction(transaction)}
+                    selectedDate={selectedDate}
+                    onClearFilter={() => setSelectedDate(null)}
+                    viewDate={viewDate}
+                  />
+                </div>
+              </div>
+            )}
+            {activeTab === 'calendario' && (
+              <div className="space-y-4">
+                <Calendar 
+                  transactions={transactions} 
+                  selectedDate={selectedDate}
+                  onDateSelect={setSelectedDate} 
+                  viewDate={viewDate}
+                  onMonthChange={setViewDate}
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Desktop layout */}
+          <div className="hidden md:grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2 space-y-8">
+              <div className="flex justify-end">
+                <button
+                  onClick={() => setIsSalaryModalOpen(true)}
+                  className="bg-gray-700 hover:bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors flex items-center space-x-2"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M8.433 7.418c.158-.103.346-.196.567-.267v1.698a2.5 2.5 0 00-1.168-.217c-.32.006-.63.043-.928.121.29-.734.756-1.392 1.35-1.879zM10 2.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM10 15a7.5 7.5 0 110-15 7.5 7.5 0 010 15z" />
+                    <path d="M10 8.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM8.832 7.184a2.5 2.5 0 001.168.217V5.533a3.501 3.501 0 01-1.35 1.879c.298-.078.608-.115.928-.121z" />
+                  </svg>
+                  <span>Gerenciar Salário</span>
+                </button>
+              </div>
+
+              <div className="bg-gray-800 p-6 rounded-2xl shadow-lg">
+                <h2 className="text-xl font-bold mb-4 text-cyan-400">Adicionar Nova Transação</h2>
+                <AddTransactionForm onAddTransaction={handleAddTransaction} viewDate={viewDate} />
+              </div>
+
+              <TransactionList 
+                transactions={displayedTransactions} 
+                onDeleteTransaction={handleDeleteTransaction}
+                onEditTransaction={(transaction) => setEditingTransaction(transaction)}
+                selectedDate={selectedDate}
+                onClearFilter={() => setSelectedDate(null)}
+                viewDate={viewDate}
+              />
+
+              <Calendar 
+                transactions={transactions} 
+                selectedDate={selectedDate}
+                onDateSelect={setSelectedDate} 
+                viewDate={viewDate}
+                onMonthChange={setViewDate}
+              />
+            </div>
+
+            {/* Sidebar Column: keep assistant and chart */}
+            <div className="space-y-8">
+              <AIAssistant 
+                onGetInsight={handleGetAIInsight}
+                insight={aiInsight}
+                isLoading={isAnalyzing}
+              />
+              <SpendingChart transactions={monthlyTransactions} />
+            </div>
           </div>
         </div>
       </main>
+
+      {/* Drawer for mobile navigation */}
+      {isDrawerOpen && (
+        <div className="fixed inset-0 z-50 flex">
+          <div className="w-64 bg-gray-800 p-4">
+            <button onClick={() => setIsDrawerOpen(false)} className="mb-6 px-2 py-1 text-gray-300">Fechar ×</button>
+            <nav className="space-y-3">
+              <button onClick={() => { setActiveTab('resumo'); setIsDrawerOpen(false); }} className="block text-left w-full text-cyan-200">🏠 Resumo</button>
+              <button onClick={() => { setActiveTab('transacoes'); setIsDrawerOpen(false); }} className="block text-left w-full text-gray-200">📄 Transações</button>
+              <button onClick={() => { setActiveTab('calendario'); setIsDrawerOpen(false); }} className="block text-left w-full text-gray-200">📅 Calendário</button>
+            </nav>
+          </div>
+          <div className="flex-1 bg-black/50" onClick={() => setIsDrawerOpen(false)} />
+        </div>
+      )}
+
+      {/* FAB for add on mobile */}
+      <div className="fixed bottom-6 right-6 md:hidden">
+        <button aria-label="Adicionar" onClick={() => setIsAddModalOpen(true)} className="bg-cyan-500 w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-white text-2xl hover:shadow-2xl transform transition-transform duration-150 active:scale-95">+</button>
+      </div>
+
+      {/* Add Transaction Modal (mobile) */}
+      {isAddModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setIsAddModalOpen(false)} />
+          <div className="bg-gray-800 p-6 rounded-t-2xl md:rounded-2xl w-full md:w-2/3 max-w-2xl z-10">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-lg font-bold text-cyan-300">Adicionar Nova Transação</h3>
+              <button onClick={() => setIsAddModalOpen(false)} className="text-gray-300">Fechar</button>
+            </div>
+            <AddTransactionForm onAddTransaction={(data) => { handleAddTransaction(data); setIsAddModalOpen(false); }} viewDate={viewDate} />
+          </div>
+        </div>
+      )}
       {editingTransaction && (
         <EditTransactionModal 
           transaction={editingTransaction}

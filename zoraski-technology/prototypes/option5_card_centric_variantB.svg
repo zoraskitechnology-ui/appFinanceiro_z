@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="800" viewBox="0 0 360 800">
+  <rect width="100%" height="100%" fill="#071324"/>
+  <text x="20" y="34" fill="#e6fbff" font-family="Inter, Arial" font-size="16" font-weight="700">Option 5 · Variant B (Mobile - FAB modal)</text>
+
+  <!-- Small hero -->
+  <rect x="16" y="64" width="328" height="120" rx="16" fill="#06b6d4"/>
+  <text x="28" y="100" fill="#02161a" font-family="Inter, Arial" font-size="14">Saldo</text>
+  <text x="28" y="134" fill="#02161a" font-family="Inter, Arial" font-size="24" font-weight="800">R$ 9.420,75</text>
+
+  <!-- Metric strip -->
+  <rect x="16" y="200" width="328" height="64" rx="12" fill="#041923"/>
+  <text x="28" y="240" fill="#9ee6ff" font-family="Inter, Arial" font-size="13">Receita R$ 12.000 • Despesa R$ 2.580</text>
+
+  <!-- Compact list -->
+  <rect x="16" y="276" width="328" height="360" rx="12" fill="#041923"/>
+  <text x="28" y="306" fill="#cfeff8" font-family="Inter, Arial" font-size="15" font-weight="700">Transações</text>
+
+  <!-- FAB and modal preview -->
+  <circle cx="300" cy="688" r="36" fill="#06b6d4"/>
+  <text x="288" y="696" fill="#02161a" font-family="Inter, Arial" font-size="22" font-weight="700">＋</text>
+
+  <!-- Modal preview (overlay) -->
+  <rect x="20" y="440" width="320" height="180" rx="12" fill="#062028" stroke="#0f2b33"/>
+  <text x="36" y="472" fill="#9ee6ff" font-family="Inter, Arial" font-size="14" font-weight="700">Adicionar Transação</text>
+  <rect x="36" y="492" width="276" height="36" rx="8" fill="#03151a"/>
+</svg>

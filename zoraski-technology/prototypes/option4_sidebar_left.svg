@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="100%" height="100%" fill="#0f1724"/>
+  <text x="28" y="34" fill="#9ee6ff" font-family="Inter, Arial" font-size="20" font-weight="700">Sidebar Left (desktop layout)</text>
+
+  <!-- Sidebar -->
+  <rect x="16" y="64" width="220" height="672" rx="12" fill="#081024"/>
+  <text x="48" y="110" fill="#9ee6ff" font-family="Inter, Arial" font-size="14">Menu</text>
+  <text x="48" y="140" fill="#cbd5e1" font-family="Inter, Arial" font-size="13">Resumo</text>
+  <text x="48" y="170" fill="#cbd5e1" font-family="Inter, Arial" font-size="13">Transações</text>
+  <text x="48" y="200" fill="#cbd5e1" font-family="Inter, Arial" font-size="13">Calendário</text>
+
+  <!-- Main content area -->
+  <rect x="256" y="64" width="920" height="320" rx="12" fill="#081024"/>
+  <text x="276" y="100" fill="#7dd3fc" font-family="Inter, Arial" font-size="16">Balance / Hero card</text>
+
+  <rect x="256" y="404" width="560" height="332" rx="12" fill="#0b1220"/>
+  <text x="276" y="440" fill="#cbd5e1" font-family="Inter, Arial" font-size="14">Transactions List</text>
+
+  <rect x="836" y="404" width="340" height="332" rx="12" fill="#0b1220"/>
+  <text x="856" y="440" fill="#9ee6ff" font-family="Inter, Arial" font-size="14">Calendar / Insights</text>
+</svg>

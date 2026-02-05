@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="800" viewBox="0 0 420 800">
+  <rect width="100%" height="100%" fill="#071324"/>
+  <text x="20" y="34" fill="#e6fbff" font-family="Inter, Arial" font-size="16" font-weight="700">Option 5 · Variant A (Hero + Insights)</text>
+
+  <!-- Hero balance large -->
+  <rect x="16" y="64" width="388" height="180" rx="18" fill="#06b6d4"/>
+  <text x="36" y="110" fill="#02161a" font-family="Inter, Arial" font-size="14">Saldo</text>
+  <text x="36" y="150" fill="#02161a" font-family="Inter, Arial" font-size="30" font-weight="800">R$ 9.420,75</text>
+  <text x="36" y="178" fill="#02161a" font-family="Inter, Arial" font-size="12">+34% que o mês anterior</text>
+
+  <!-- Metric cards -->
+  <rect x="16" y="262" width="180" height="100" rx="12" fill="#041923"/>
+  <rect x="224" y="262" width="180" height="100" rx="12" fill="#041923"/>
+  <text x="32" y="300" fill="#9ee6ff" font-family="Inter, Arial" font-size="13">Receita</text>
+  <text x="240" y="300" fill="#9ee6ff" font-family="Inter, Arial" font-size="13">Despesa</text>
+
+  <!-- Compact transactions (card) -->
+  <rect x="16" y="378" width="388" height="220" rx="12" fill="#041923"/>
+  <text x="32" y="408" fill="#cfeff8" font-family="Inter, Arial" font-size="15" font-weight="700">Transações recentes</text>
+
+  <!-- Calendar small card -->
+  <rect x="16" y="612" width="268" height="140" rx="12" fill="#081824"/>
+  <text x="32" y="644" fill="#9ee6ff" font-family="Inter, Arial" font-size="14">Calendário</text>
+
+  <!-- FAB to open modal form -->
+  <circle cx="360" cy="720" r="34" fill="#06b6d4"/>
+  <text x="352" y="726" fill="#02161a" font-family="Inter, Arial" font-size="20" font-weight="700">＋</text>
+</svg>

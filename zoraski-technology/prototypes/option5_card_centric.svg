@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="800" viewBox="0 0 360 800">
+  <rect width="100%" height="100%" fill="#071324"/>
+  <text x="20" y="34" fill="#e0f7ff" font-family="Inter, Arial" font-size="18" font-weight="700">Card-centric (modern)</text>
+
+  <!-- Hero balance card -->
+  <rect x="16" y="64" width="328" height="140" rx="18" fill="#06b6d4"/>
+  <text x="28" y="100" fill="#02161a" font-family="Inter, Arial" font-size="14">Saldo</text>
+  <text x="28" y="132" fill="#02161a" font-family="Inter, Arial" font-size="22" font-weight="700">R$ 4.200</text>
+
+  <!-- Metric cards -->
+  <rect x="16" y="216" width="156" height="96" rx="12" fill="#0b1220"/>
+  <rect x="188" y="216" width="156" height="96" rx="12" fill="#0b1220"/>
+  <text x="32" y="248" fill="#9ee6ff" font-family="Inter, Arial" font-size="13">Receita</text>
+  <text x="204" y="248" fill="#9ee6ff" font-family="Inter, Arial" font-size="13">Despesa</text>
+
+  <!-- FAB + compact form modal hint -->
+  <circle cx="300" cy="700" r="34" fill="#06b6d4"/>
+  <text x="284" y="706" fill="#02161a" font-family="Inter, Arial" font-size="20" font-weight="700">＋</text>
+  <text x="20" y="340" fill="#cbd5e1" font-family="Inter, Arial" font-size="14">Form (abrir via FAB como modal)</text>
+
+  <!-- Calendar inside expandable card -->
+  <rect x="16" y="380" width="328" height="300" rx="12" fill="#081024"/>
+  <text x="28" y="412" fill="#9ee6ff" font-family="Inter, Arial" font-size="14">Calendário (aba dentro de card)</text>
+</svg>
